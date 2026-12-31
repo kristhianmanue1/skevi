@@ -56,7 +56,8 @@ Reglas:
 ## 2. Implementación
 
 - Código nuevo indistinguible en estilo del código vecino: mismas
-  convenciones, misma densidad de comentarios, mismos idiomas del proyecto.
+  convenciones, misma densidad e idioma de comentarios y mensajes. Los nombres,
+  comandos y opciones nuevos van en inglés aunque los vecinos no (estándar §3.1).
 - Diff mínimo: ni limpiezas oportunistas ni refactors colados. Si ves algo
   mejorable fuera de alcance, anótalo como hallazgo y sigue.
 - Sin placeholders: cada cambio se entrega completo. `// resto igual`,
@@ -108,8 +109,8 @@ Reglas:
 4. `git status --short` y `git diff --check` coherentes con la tarea;
 5. comentarios/docs actualizados al nuevo comportamiento;
 6. DoD de la tarea cumplido punto por punto.
-7. identificadores nuevos y textos humanos revisados contra el estándar
-   §3.1 y la elección local; excepciones justificadas (ADR-029). Un gate
+7. identificadores, comandos y opciones nuevos, ayuda y textos humanos contra el
+   estándar §3.1 y la elección local; excepciones justificadas (ADR-029). Un gate
    estructural en verde no acredita cumplimiento del idioma.
 
 Si un paso no queda `pass`, deriva el estado como indica `00-INDICE.md`

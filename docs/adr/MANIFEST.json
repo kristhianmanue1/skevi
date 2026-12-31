@@ -1,9 +1,9 @@
 {
   "schema": "skevi/adr-manifest/v1",
-  "version": "adr/v11",
-  "generated_at": "2026-11-13T12:18:31Z",
+  "version": "adr/v12",
+  "generated_at": "2026-12-31T14:40:02Z",
   "files": {
-    "00-INDICE.md": "sha256:1c447683ff6a6f4f2487f924e12cfc9c4cf24d54f0e53604296859e6145f0e00",
+    "00-INDICE.md": "sha256:6580b57edcbe5cbcb39d10979ac1b87caca13f2dd723db822ce2c52cdb087f12",
     "ADR-001-gate-local-sin-ci.md": "sha256:8e935fba22b1e8023c304569b08c2503c975a0662b5db51035466932e1f6c875",
     "ADR-002-separacion-docs-por-vida-util.md": "sha256:1b0532904e903d0dd2bf45fed8ed3f8529be3c1900882dedd44fdf6fb00770af",
     "ADR-003-directorios-en-ingles.md": "sha256:b06d60a8079ae0c73f2d0b9124a0d7941aec04d82bfff0cc8df9972a90dd84c4",
@@ -56,7 +56,8 @@
     "ADR-050-taxonomia-disposiciones-ronda.md": "sha256:a11f916f486ff83ed64242fcd6f685605cb10efe75ec515fdfbb06483a56ac05",
     "ADR-051-review-focus-plantilla-plan.md": "sha256:5c1add0c81de54413a6331910b41601e883c08c0ab9d258b20c98199f9688fe2",
     "ADR-052-presupuesto-1640-adopcion-049-050.md": "sha256:06248a15fbf855067a6ed182de567f1e75bd85d283cb6532ab617034580a354d",
-    "ADR-053-hogar-de-lecciones-de-metodo.md": "sha256:364751b9876ade457aa81c2025d0fce4da858dbe3e9e9b37057fcdf5bd36deb2"
+    "ADR-053-hogar-de-lecciones-de-metodo.md": "sha256:364751b9876ade457aa81c2025d0fce4da858dbe3e9e9b37057fcdf5bd36deb2",
+    "ADR-054-comandos-en-ingles-y-ayuda.md": "sha256:63adde1e8ec58220ae2adf2696a3bec03d2de61ed310e1b28c8d2eb870311882"
   },
   "history": [
     {
@@ -148,6 +149,15 @@
       "changes": {
         "00-INDICE.md": "fila de ADR-053",
         "ADR-053-hogar-de-lecciones-de-metodo.md": "nuevo: hogar de lecciones de método (issue #99)"
+      }
+    },
+    {
+      "from": "adr/v11",
+      "to": "adr/v12",
+      "breaking": false,
+      "changes": {
+        "00-INDICE.md": "fila de ADR-054",
+        "ADR-054-comandos-en-ingles-y-ayuda.md": "nuevo: comandos y opciones nuevos en inglés y ayuda en todo programa; precisa ADR-015 y ADR-029"
       }
     }
   ]
