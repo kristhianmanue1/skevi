@@ -104,22 +104,25 @@ duda, el principio gana sobre la regla concreta.
 - El código nuevo se parece al código que lo rodea: mismas convenciones de
   nombre, densidad de comentarios e idiomas estructurales del proyecto.
 - Convención de idioma: los identificadores estructurales nuevos —variables,
-  funciones, clases, ramas y claves— se escriben en inglés (ADR-015; precisa
-  y prevalece sobre la viñeta anterior). Al adoptar, declarar en el contexto
-  del proyecto el idioma humano predeterminado, los idiomas del producto
-  —documentación, interfaz y mensajes— y de comentarios/docstrings; estos
-  últimos heredan la prosa del proyecto salvo elección explícita del equipo.
-  El idioma nativo lo elige el humano: no se deduce de su ubicación. Si falta
-  la elección, preguntar antes de fijar texto persistente; continuar sólo lo
-  que no dependa de ella. La preferencia expresa del interlocutor rige la
-  respuesta, incluida la capa humana de §6.9, sin cambiar la política
-  persistente ni el idioma o formato de contratos técnicos. Preservar nombres
-  exactos exigidos por contratos externos, generadores y términos de dominio
-  o nombres propios con razón documentada. Renombrar legado es refactorización
-  aparte (§3.3). Fuente: `adr/ADR-015-convencion-idioma.md`, que extiende
-  ADR-003; precisión: `adr/ADR-029-eleccion-de-idioma-humano.md`, instrucción
-  humana del 2026-09-12, para registrar una elección aplicable sin confundir
-  conversación y producto. No exige detección automática de idiomas.
+  funciones, clases, ramas y claves— y los comandos, subcomandos y opciones
+  nuevos se escriben en inglés (ADR-015, ADR-029 y ADR-054; precisa y prevalece
+  sobre la viñeta anterior). Al adoptar, declarar en el contexto del proyecto el
+  idioma humano predeterminado, los idiomas del producto —documentación, interfaz
+  y mensajes— y de comentarios/docstrings; estos últimos heredan la prosa del
+  proyecto salvo elección explícita del equipo. El idioma nativo lo elige el
+  humano: no se deduce de su ubicación. Si falta la elección, preguntar antes de
+  fijar texto persistente; seguir sólo con lo que no dependa de ella. La preferencia
+  expresa del interlocutor rige la respuesta, incluida la capa humana de §6.9, sin
+  cambiar la política persistente ni el idioma o formato de contratos técnicos.
+  Preservar nombres exactos exigidos por contratos externos, generadores y
+  términos de dominio o nombres propios con razón documentada. Esta regla no
+  añade alias al legado; renombrarlo es refactorización aparte (§3.3). No exige
+  detección automática de idiomas (ADR-029).
+- Todo programa de línea de comandos ofrece `--help` en el idioma de su interfaz,
+  con los comandos y opciones que tenga y un ejemplo; ante un comando desconocido,
+  el error enseña los válidos o cómo pedir la ayuda. Al existente que no cumpla se
+  le añade en tarea propia: es deuda, no excepción (ADR-054: quien no conoce el
+  programa, persona o agente, no debe adivinar).
 - Funciones pequeñas con un único propósito; nombres que dicen qué hace el
   código sin necesidad de comentario.
 - Tres líneas similares son preferibles a una abstracción prematura.
@@ -152,9 +155,7 @@ duda, el principio gana sobre la regla concreta.
 
 Un archivo que no cabe en una lectura se aplica a medias: quien lo edita —
 persona o ejecutor automatizado — actúa sobre una vista parcial creyéndola
-completa. El riesgo no es el peso en disco, es la fracción no leída que
-contradice lo que sí se leyó. De ahí salen duplicados, numeración rota y
-reglas que se contradicen dentro del mismo documento.
+completa: duplica, rompe la numeración y contradice reglas del mismo documento.
 
 **Límites por defecto, medidos en líneas de texto:**
 
@@ -165,13 +166,10 @@ reglas que se contradicen dentro del mismo documento.
 | Plantillas y formatos copiables | 300 |
 | Cualquier otro archivo de texto | 800 |
 
-**Procedencia y ajuste.** Estas cifras no son universales: 800 es el valor
-por defecto que este estándar adopta, calibrado sobre la ventana de lectura
-típica de un ejecutor automatizado (del orden de 2000 líneas por lectura,
-con margen para que el archivo entre completo junto a su contexto). Cada
-proyecto puede fijar los suyos, pero debe fijarlos **explícitamente y por
-escrito**; heredar el valor por defecto sin decidirlo es aceptable, cambiarlo
-en silencio no lo es.
+**Procedencia y ajuste.** Estas cifras no son universales: 800 está calibrado
+sobre la lectura típica de un ejecutor automatizado (del orden de 2000 líneas,
+con margen para su contexto). Cada proyecto puede fijar las suyas **explícitamente
+y por escrito**; heredarlas sin decidirlo es aceptable, cambiarlas en silencio no.
 
 **Polaridad cerrada.** Todo archivo de texto queda sujeto al límite salvo
 exención explícita. Una lista de "archivos que sí se miden" siempre queda
@@ -206,13 +204,11 @@ de fase—, fija por escrito su presupuesto total y compruébalo con el mismo
 verificador. Los archivos que se leen siempre se suman; los excluyentes entre
 sí —una guía por fase, un perfil por entorno— cuentan sólo por el mayor, no
 por la suma de un camino que nadie recorre. Al agotarse el presupuesto rigen
-las mismas cuatro salidas de arriba, en el mismo orden. Este presupuesto es un
-**trinquete sobre lo observado**, no un techo derivado de la ventana de
-lectura: su función es impedir que la ruta crezca sin que alguien lo decida.
-Por eso **subirlo exige una decisión escrita**, con el mismo rango que
-cualquier otra decisión de norma, mientras que **bajarlo tras borrar o
-comprimir no la exige** — el trinquete resiste en una sola dirección. La
-ocupación vigente la reporta el gate, no este texto (procedencia:
+las mismas cuatro salidas de arriba, en el mismo orden. Es un **trinquete sobre
+lo observado**, no un techo derivado de la ventana de lectura: impide que la
+ruta crezca sin que alguien lo decida. Por eso **subirlo exige una decisión
+escrita**, con el rango de cualquier decisión de norma, y **bajarlo tras borrar
+o comprimir no**. La ocupación la reporta el gate, no este texto (procedencia:
 `docs/adr/ADR-021-presupuesto-de-ruta-de-lectura.md` y
 `docs/adr/ADR-025-trinquete-no-techo-derivado.md`).
 
@@ -475,6 +471,8 @@ Antes de abrir un PR:
 
 - [ ] diff mínimo, revisado línea a línea por el autor;
 - [ ] tests en verde y cobertura del cambio;
+- [ ] identificadores, comandos y opciones nuevos en inglés (§3.1);
+- [ ] ayuda y error de comando desconocido, probados o su deuda anotada (§3.1);
 - [ ] `git diff --check` limpio;
 - [ ] comentarios y documentos actualizados al nuevo comportamiento;
 - [ ] ningún archivo excede su límite de tamaño, o la exención está escrita;
