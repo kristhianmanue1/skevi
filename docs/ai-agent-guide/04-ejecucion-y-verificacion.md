@@ -56,15 +56,14 @@ Reglas:
 ## 2. Implementación
 
 - Código nuevo indistinguible en estilo del código vecino: mismas
-  convenciones, misma densidad e idioma de comentarios y mensajes. Los nombres,
-  comandos y opciones nuevos van en inglés aunque los vecinos no (estándar §3.1).
+  convenciones y densidad de comentarios. El idioma no se copia del vecino: rige
+  el estándar §3.1 (nombres, comandos y opciones nuevos en inglés, y excepciones).
 - Diff mínimo: ni limpiezas oportunistas ni refactors colados. Si ves algo
   mejorable fuera de alcance, anótalo como hallazgo y sigue.
 - Sin placeholders: cada cambio se entrega completo. `// resto igual`,
   funciones vacías y `TODO` sin dueño son entrega a medias.
-- No uses una librería por famosa: confirma que el proyecto ya depende de
-  ella (manifiesto/imports) o justifica su adición como decisión — ADR si
-  cumple el criterio de `02-specs-adr-contratos.md` §3.1.
+- No uses una librería por famosa: confirma que ya es dependencia (manifiesto o
+  imports) o justifica añadirla — ADR si cumple `02-specs-adr-contratos.md` §3.1.
 - Comentarios y docstrings describen el comportamiento actual. Si cambias
   comportamiento, actualiza lo que lo describe; un comentario obsoleto es un
   bug de documentación.
@@ -109,8 +108,9 @@ Reglas:
 4. `git status --short` y `git diff --check` coherentes con la tarea;
 5. comentarios/docs actualizados al nuevo comportamiento;
 6. DoD de la tarea cumplido punto por punto.
-7. identificadores, comandos y opciones nuevos, ayuda y textos humanos contra el
-   estándar §3.1 y la elección local; excepciones justificadas (ADR-029). Un gate
+7. identificadores, comandos y opciones nuevos y textos humanos contra el estándar
+   §3.1 y la elección local; excepciones justificadas (ADR-029). En cada programa de
+   terminal creado o cambiado, prueba `--help` y, si tiene comandos, uno inexistente. Un gate
    estructural en verde no acredita cumplimiento del idioma.
 
 Si un paso no queda `pass`, deriva el estado como indica `00-INDICE.md`

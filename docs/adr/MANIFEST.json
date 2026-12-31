@@ -1,7 +1,7 @@
 {
   "schema": "skevi/adr-manifest/v1",
   "version": "adr/v12",
-  "generated_at": "2026-12-31T14:40:02Z",
+  "generated_at": "2026-12-31T14:58:16Z",
   "files": {
     "00-INDICE.md": "sha256:6580b57edcbe5cbcb39d10979ac1b87caca13f2dd723db822ce2c52cdb087f12",
     "ADR-001-gate-local-sin-ci.md": "sha256:8e935fba22b1e8023c304569b08c2503c975a0662b5db51035466932e1f6c875",
@@ -57,7 +57,7 @@
     "ADR-051-review-focus-plantilla-plan.md": "sha256:5c1add0c81de54413a6331910b41601e883c08c0ab9d258b20c98199f9688fe2",
     "ADR-052-presupuesto-1640-adopcion-049-050.md": "sha256:06248a15fbf855067a6ed182de567f1e75bd85d283cb6532ab617034580a354d",
     "ADR-053-hogar-de-lecciones-de-metodo.md": "sha256:364751b9876ade457aa81c2025d0fce4da858dbe3e9e9b37057fcdf5bd36deb2",
-    "ADR-054-comandos-en-ingles-y-ayuda.md": "sha256:63adde1e8ec58220ae2adf2696a3bec03d2de61ed310e1b28c8d2eb870311882"
+    "ADR-054-comandos-en-ingles-y-ayuda.md": "sha256:a3d577051612b23e3a1d6d07f4b246bd7e413a4139fe806f841f076ef7311e76"
   },
   "history": [
     {

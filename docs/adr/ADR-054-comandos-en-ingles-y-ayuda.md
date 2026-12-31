@@ -14,27 +14,30 @@ ayuda.
 
 Además, la guía `04` §2 pedía «mismos idiomas del proyecto» sin remitir al
 estándar: quien leía sólo esa línea podía copiar nombres en español del
-código vecino en código nuevo. Se informó de un caso en un proyecto que adopta
-Skevi. La guía `04` §4 ya pedía revisar los identificadores nuevos, pero la lista del
-estándar §7, previa al PR, no preguntaba por ellos.
+código vecino en código nuevo. Se informó de un caso en un proyecto que
+adopta Skevi. La guía `04` §4 ya pedía revisar los identificadores nuevos,
+pero la lista del estándar §7, previa al PR, no preguntaba por ellos.
 
 ## Decisión
 
-1. Los comandos y las opciones nuevos se escriben en inglés, como los demás
-   identificadores. Los existentes no se renombran ni reciben alias por esta
-   regla.
-2. Todo programa de línea de comandos ofrece `--help` en el idioma del
-   proyecto (el de su interfaz, si se declararon varios: ADR-029), con las
-   órdenes y opciones que tenga y un ejemplo. Ante una orden desconocida, el
-   error enseña las válidas o cómo pedir la ayuda.
-3. La guía `04` §2 y §4 y la lista del estándar §7 lo recuerdan al escribir
-   y al revisar.
+1. Los comandos, subcomandos y opciones nuevos se escriben en inglés, como
+   los demás identificadores y con las mismas excepciones (ADR-029). Los
+   existentes no se renombran ni reciben alias por esta regla.
+2. Todo programa de línea de comandos ofrece `--help` en el idioma de su
+   interfaz, que por defecto es el del proyecto, con los comandos y opciones
+   que tenga y un ejemplo. Ante un comando desconocido, el error enseña los
+   válidos o cómo pedir la ayuda.
+3. Un programa existente sin ayuda es deuda, no excepción: se le añade en
+   tarea propia, sin romper el diff mínimo de otra.
+4. Se comprueba al revisar: la guía `04` §4 manda probar `--help` y, si
+   tiene comandos, uno inexistente en cada programa creado o cambiado; el §7
+   del estándar lo pregunta antes del PR.
 
 ## Evidencia y sus límites
 
 Una prueba corta con un programa inventado comparó las mismas funciones con
 nombres en español y en inglés: 39 corridas válidas, dos modelos, seis
-encargos por corrida.
+encargos por corrida. La tabla cuenta encargos resueltos.
 
 | Caso | Español | Inglés |
 |---|---|---|
@@ -44,9 +47,11 @@ encargos por corrida.
 - **El inglés es convención y decisión humana, no una mejora de
   rendimiento.** Con ayuda empataron; sin ella salió mejor el español.
   ADR-029 ya prohíbe inferir esa mejora.
-- **La ayuda tiene un indicio a favor**, no una demostración: todo el entorno
-  de la prueba estaba en español y «sin ayuda» era un caso extremo.
-- **El error que enseña las órdenes no se midió.** Es una idea a partir de
+- **La ayuda tiene un indicio a favor**, no una demostración: un solo
+  programa inventado, unas diez corridas por caso y un «sin ayuda» extremo.
+- **El entorno estaba en español**, lo que pudo favorecer a ese idioma en la
+  comparación sin ayuda.
+- **El error que enseña los comandos no se midió.** Es una idea a partir de
   los fallos observados.
 - Los datos de la prueba no se publican aquí: desde este repositorio las
   cifras no se pueden reproducir.
@@ -63,12 +68,14 @@ encargos por corrida.
 ## Consecuencias
 
 - La ruta de lectura no crece: lo añadido se compensa condensando el estándar
-  §3.1 y §3.4, sin retirar reglas.
-- **Deuda propia declarada:** `check_sizes.py`, `check_plans.py` y
-  `check_reports.py` aún no ofrecen `--help`. Añadirla cambia scripts que
-  otros proyectos copian (`gate/vN`): es una tarea aparte, no incluida aquí.
-- Un adoptante no tiene que migrar nada en cuanto a nombres; la ayuda se
-  añade a los programas que ya tenga cuando el proyecto lo decida.
+  §3.1 y §3.4 y la guía `04` §2, sin retirar reglas.
+- **Deuda propia declarada**, los cuatro scripts del gate: `check_sizes.py`
+  ignora `--help` y ejecuta el chequeo; `check_plans.py` lo toma por una ruta;
+  `check_reports.py` lo rechaza mostrando su uso, sin ayuda; y
+  `check_templates.py` ofrece ayuda sin ejemplo. Corregirlos cambia scripts que
+  otros proyectos copian (`gate/vN`): es tarea aparte, todavía sin issue.
+- Un adoptante no migra nombres. Sus programas sin ayuda quedan como deuda, y
+  decide cuándo saldarla.
 
 Procedencia y razón: instrucción humana del 2026-12-31 de mantener la
 convención de comandos en inglés y añadir la ayuda del programa; razón: una
