@@ -24,14 +24,19 @@ pero la lista del estándar §7, previa al PR, no preguntaba por ellos.
    los demás identificadores y con las mismas excepciones (ADR-029). Los
    existentes no se renombran ni reciben alias por esta regla.
 2. Todo programa de línea de comandos ofrece `--help` en el idioma de su
-   interfaz, que por defecto es el del proyecto, con los comandos y opciones
+   interfaz (el que el proyecto declaró, ADR-029), con los comandos y opciones
    que tenga y un ejemplo. Ante un comando desconocido, el error enseña los
    válidos o cómo pedir la ayuda.
 3. Un programa existente sin ayuda es deuda, no excepción: se le añade en
-   tarea propia, sin romper el diff mínimo de otra.
+   tarea propia, sin romper el diff mínimo de otra. Quien toca ese programa
+   por otro motivo anota la deuda y puede cerrar su tarea.
 4. Se comprueba al revisar: la guía `04` §4 manda probar `--help` y, si
    tiene comandos, uno inexistente en cada programa creado o cambiado; el §7
    del estándar lo pregunta antes del PR.
+
+«Programa de línea de comandos» es el que una persona o un agente invoca por
+su nombre con comandos u opciones. Un hook que otra herramienta lanza y que no
+define opciones propias no lo es. Un script desechable no queda exento.
 
 ## Evidencia y sus límites
 
@@ -58,7 +63,7 @@ encargos por corrida. La tabla cuenta encargos resueltos.
 
 ## Alternativas descartadas
 
-- Alias en los dos idiomas: más código y pruebas, sin mejora medida.
+- Alias en los dos idiomas: más código y pruebas; su efecto no se midió.
 - Comandos en el idioma del proyecto: la prueba no lo descarta, pero separa
   los comandos del resto de los identificadores; la decisión humana fue
   mantener una sola convención.

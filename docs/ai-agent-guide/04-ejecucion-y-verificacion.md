@@ -109,9 +109,10 @@ Reglas:
 5. comentarios/docs actualizados al nuevo comportamiento;
 6. DoD de la tarea cumplido punto por punto.
 7. identificadores, comandos y opciones nuevos y textos humanos contra el estándar
-   §3.1 y la elección local; excepciones justificadas (ADR-029). En cada programa de
-   terminal creado o cambiado, prueba `--help` y, si tiene comandos, uno inexistente. Un gate
-   estructural en verde no acredita cumplimiento del idioma.
+   §3.1 y la elección local; excepciones justificadas (ADR-029). Un gate en verde
+   no acredita el idioma. En cada programa de línea de comandos creado o cambiado,
+   prueba `--help` y, si tiene comandos, uno inexistente; si ya existía sin ayuda,
+   anota la deuda como hallazgo fuera de alcance y sigue: no impide el `pass`.
 
 Si un paso no queda `pass`, deriva el estado como indica `00-INDICE.md`
 § «Formato de reporte de fase»; nunca declares `OK`.

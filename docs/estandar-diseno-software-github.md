@@ -111,13 +111,13 @@ duda, el principio gana sobre la regla concreta.
   y mensajes— y de comentarios/docstrings; estos últimos heredan la prosa del
   proyecto salvo elección explícita del equipo. El idioma nativo lo elige el
   humano: no se deduce de su ubicación. Si falta la elección, preguntar antes de
-  fijar texto persistente; seguir con lo que no dependa de ella. La preferencia
+  fijar texto persistente; seguir sólo con lo que no dependa de ella. La preferencia
   expresa del interlocutor rige la respuesta, incluida la capa humana de §6.9, sin
   cambiar la política persistente ni el idioma o formato de contratos técnicos.
   Preservar nombres exactos exigidos por contratos externos, generadores y
   términos de dominio o nombres propios con razón documentada. Esta regla no
   añade alias al legado; renombrarlo es refactorización aparte (§3.3). No exige
-  detección automática de idiomas.
+  detección automática de idiomas (ADR-029).
 - Todo programa de línea de comandos ofrece `--help` en el idioma de su interfaz,
   con los comandos y opciones que tenga y un ejemplo; ante un comando desconocido,
   el error enseña los válidos o cómo pedir la ayuda. Al existente que no cumpla se
@@ -167,10 +167,9 @@ completa: duplica, rompe la numeración y contradice reglas del mismo documento.
 | Cualquier otro archivo de texto | 800 |
 
 **Procedencia y ajuste.** Estas cifras no son universales: 800 está calibrado
-sobre la lectura típica de un ejecutor automatizado (unas 2000 líneas, con margen
-para su contexto). Cada proyecto puede fijar las suyas **explícitamente y por
-escrito**; heredar el valor por defecto sin decidirlo es aceptable, cambiarlo
-en silencio no lo es.
+sobre la lectura típica de un ejecutor automatizado (del orden de 2000 líneas,
+con margen para su contexto). Cada proyecto puede fijar las suyas **explícitamente
+y por escrito**; heredarlas sin decidirlo es aceptable, cambiarlas en silencio no.
 
 **Polaridad cerrada.** Todo archivo de texto queda sujeto al límite salvo
 exención explícita. Una lista de "archivos que sí se miden" siempre queda
@@ -473,7 +472,7 @@ Antes de abrir un PR:
 - [ ] diff mínimo, revisado línea a línea por el autor;
 - [ ] tests en verde y cobertura del cambio;
 - [ ] identificadores, comandos y opciones nuevos en inglés (§3.1);
-- [ ] ayuda y error de comando desconocido, probados si se tocó su programa (§3.1);
+- [ ] ayuda y error de comando desconocido, probados o su deuda anotada (§3.1);
 - [ ] `git diff --check` limpio;
 - [ ] comentarios y documentos actualizados al nuevo comportamiento;
 - [ ] ningún archivo excede su límite de tamaño, o la exención está escrita;
